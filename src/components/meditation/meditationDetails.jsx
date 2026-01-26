@@ -84,7 +84,7 @@ const MeditationDetails = () => {
       </p>
 
       <button
-        onClick={() => navigate(`/dashboard/meditation/${type}/save`)}
+        onClick={() => navigate(`/dashboard/meditation/saved`)}
         className="mt-6 bg-[#44329E] text-white px-6 py-2 rounded"
       >
         Save

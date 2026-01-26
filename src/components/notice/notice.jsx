@@ -1,139 +1,113 @@
-// // // src/pages/Settings.jsx
-// // import React from "react";
-// // import { useNavigate } from "react-router-dom";
 
-// // const Notices = () => {
 
-// //   const navigate = useNavigate();
-  
-// //   return (
-// //     <div className="bg-white p-6 rounded-xl shadow mb-10">
-      
-
-// //     </div>
-    
-// //   );
-// // };
-
-// // export default Notices;
-
-// import { useState } from "react";
-// import axios from "axios";
+// import { useEffect, useState } from "react";
+// import { fetchAllNotices } from "../../services/noticeServices"; // adjust path as needed
 
 // const Notices = () => {
-//   const [message, setMessage] = useState("");
+//   const [notices, setNotices] = useState([]);
 //   const [error, setError] = useState("");
-//   const [success, setSuccess] = useState("");
+//   const [loading, setLoading] = useState(true);
 
-//   const handleSubmit = async (e) => {
-//     e.preventDefault();
-//     setError("");
-//     setSuccess("");
+//   // Assume token is stored in localStorage
+//   const token = localStorage.getItem("token");
 
-//     if (!message.trim()) {
-//       setError("Message is required");
-//       return;
-//     }
+//   useEffect(() => {
+//     const loadNotices = async () => {
+//       try {
+//         const data = await fetchAllNotices(token);
+//         setNotices(data);
+//       } catch (err) {
+//         setError(err.message || "Failed to load notices");
+//       } finally {
+//         setLoading(false);
+//       }
+//     };
 
-//     try {
-//       const token = localStorage.getItem("token"); // If your backend needs auth token
+//     loadNotices();
+//   }, [token]);
 
-//       const res = await axios.post(
-//         "http://localhost:5050/api/notices", // replace with your actual backend URL
-//         { message },
-//         {
-//           headers: {
-//             Authorization: `Bearer ${token}`, // send token if required
-//             "Content-Type": "application/json",
-//           },
-//         }
-//       );
-
-//       setSuccess("Notice created successfully!");
-//       setMessage("");
-//     } catch (err) {
-//       console.error(err);
-//       setError(
-//         err.response?.data?.message ||
-//           "Failed to create notice. Please try again."
-//       );
-//     }
-//   };
+//   if (loading) return <div>Loading notices...</div>;
+//   if (error) return <div>Error: {error}</div>;
 
 //   return (
-//     <div className="bg-white p-6 rounded-xl shadow mb-10">
-//       <h2>Create Notice</h2>
-//       <form onSubmit={handleSubmit}>
-//         <div style={{ marginBottom: 10 }}>
-//           <label>
-//             Message:
-//             <textarea
-//               value={message}
-//               onChange={(e) => setMessage(e.target.value)}
-//               rows={4}
-//               style={{ width: "100%" }}
-//               required
-//             />
-//           </label>
-//         </div>
-//         <button type="submit">Submit Notice</button>
-//       </form>
-
-//       {error && <p style={{ color: "red", marginTop: 10 }}>{error}</p>}
-//       {success && <p style={{ color: "green", marginTop: 10 }}>{success}</p>}
+//     <div className="bg-white p-8 rounded-2xl shadow-md w-full max-w-md space-y-6 text-center">
+//       <h2>Notices</h2>
+//       {notices.length === 0 ? (
+//         <p>No notices found.</p>
+//       ) : (
+//         <ul>
+//           {notices.map((notice) => (
+//             <li key={notice._id}>
+//               <strong>{notice.message}</strong>
+//               <br />
+//               <small>{new Date(notice.createdAt).toLocaleString()}</small>
+//             </li>
+//           ))}
+//         </ul>
+//       )}
 //     </div>
 //   );
 // };
 
 // export default Notices;
 
-import { useEffect, useState } from "react";
-import { fetchAllNotices } from "../../services/noticeServices"; // adjust path as needed
 
-const Notices = () => {
-  const [notices, setNotices] = useState([]);
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(true);
 
-  // Assume token is stored in localStorage
-  const token = localStorage.getItem("token");
-
-  useEffect(() => {
-    const loadNotices = async () => {
-      try {
-        const data = await fetchAllNotices(token);
-        setNotices(data);
-      } catch (err) {
-        setError(err.message || "Failed to load notices");
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    loadNotices();
-  }, [token]);
-
-  if (loading) return <div>Loading notices...</div>;
-  if (error) return <div>Error: {error}</div>;
-
+const Notice = () => {
   return (
-    <div className="bg-white p-8 rounded-2xl shadow-md w-full max-w-md space-y-6 text-center">
-      <h2>Notices</h2>
-      {notices.length === 0 ? (
-        <p>No notices found.</p>
-      ) : (
-        <ul>
-          {notices.map((notice) => (
-            <li key={notice._id}>
-              <strong>{notice.message}</strong>
-              <br />
-              <small>{new Date(notice.createdAt).toLocaleString()}</small>
-            </li>
-          ))}
-        </ul>
-      )}
+    <div>
+      <h2 className="text-2xl font-semibold mb-6 text-[#44329E]">
+        Notice
+      </h2>
+
+      <div className="grid grid-cols-2 gap-6">
+        {/* Meditation */}
+        <div className="bg-white p-4 rounded-lg shadow">
+          <h3 className="font-semibold text-[#44329E] mb-2">
+            Meditation
+          </h3>
+          <p className="text-gray-700 text-sm">
+            “Your breathing meditation is complete. Take a moment to
+            notice how you feel calm, centered, and refreshed.”
+          </p>
+        </div>
+
+        {/* Journaling */}
+        <div className="bg-white p-4 rounded-lg shadow">
+          <h3 className="font-semibold text-[#44329E] mb-2">
+            Journaling
+          </h3>
+          <p className="text-gray-700 text-sm">
+            “Your journal entry has been saved successfully. Take a
+            moment to reflect you’ve captured an important part of
+            your journey today.”
+          </p>
+        </div>
+
+        {/* Appointment */}
+        <div className="bg-white p-4 rounded-lg shadow">
+          <h3 className="font-semibold text-[#44329E] mb-2">
+            Appointment Booking
+          </h3>
+          <p className="text-gray-700 text-sm">
+            “Your doctor’s appointment has been booked successfully.
+            You’re all set check your schedule for the details.”
+          </p>
+        </div>
+
+        {/* Mood Tracking */}
+        <div className="bg-white p-4 rounded-lg shadow">
+          <h3 className="font-semibold text-[#44329E] mb-2">
+            Mood Tracking
+          </h3>
+          <p className="text-gray-700 text-sm">
+            “Your mood has been recorded. Thanks for checking in every
+            reflection helps you understand yourself better.”
+          </p>
+        </div>
+      </div>
     </div>
   );
 };
 
-export default Notices;
+export default Notice;
