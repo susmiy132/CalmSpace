@@ -23,6 +23,7 @@ import DoctorBooking from "./components/Appointment/doctorAppointment.jsx";
 import Profile from "./components/profile/profile.jsx";
 import Chat from "./components/chat/chat.jsx";
 import SavedMeditation from "./components/meditation/savedMeditation.jsx";
+import DashboardHomee from "./pages/Dashboard/DashboardHome.jsx";
 
 function App() {
   return (
@@ -53,6 +54,7 @@ function App() {
           <Route path="notice" element={<Notice/>}/>
           <Route path="profile" element={<Profile/>}/>
           <Route path="chat" element={<Chat/>}/>
+          <Route path="dashboardHome" element={<DashboardHomee/>}/>
 
         </Route>
 

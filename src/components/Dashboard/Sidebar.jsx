@@ -54,7 +54,8 @@ const Sidebar = () => {
   const navigate = useNavigate();
 
   const menuItems = [
-    { name: "Dashboard", path: "/dashboard" },
+    // { name: "Dashboard", path: "/dashboard" },
+    { name: "Dashboard", path: "/dashboard/dashboardHome" },
     { name: "Meditation", path: "/dashboard/meditation" },
     { name: "Mood Tracking", path: "/dashboard/mood-tracking" },
     { name: "Journaling", path: "/dashboard/journaling" },
