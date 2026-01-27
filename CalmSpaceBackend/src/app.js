@@ -62,9 +62,9 @@ app.use("/api/users", userRoutes);
 app.use("/api/meditations", meditationRoutes);
 app.use("/api/journals", journalRoutes);
 app.use("/api/appointments", appointmentRoutes);
-// app.use("/api/notifications", notificationRoutes);
-// app.use("/api/progress", progressRoutes);
-// app.use("/api/chat", chatRoutes);
+app.use("/api/notifications", notificationRoutes);
+app.use("/api/progress", progressRoutes);
+app.use("/api/chat", chatRoutes);
 
 // Root route
 app.get("/", (req, res) => {
