@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5050/api/meditations";
+const API_URL = "http://localhost:3000/api/meditations";
 
 export const fetchMeditations = async () => {
   const res = await fetch(API_URL);

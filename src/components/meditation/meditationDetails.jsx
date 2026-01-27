@@ -1,60 +1,3 @@
-// import React, { useEffect, useState } from "react";
-// import { useParams, useNavigate } from "react-router-dom";
-// import { toast } from "react-toastify";
-
-// const API_URL = "http://localhost:5050/api/meditations";
-
-// const MeditationDetails = () => {
-//   const { id } = useParams(); // get id from URL
-//   const navigate = useNavigate();
-//   const [meditation, setMeditation] = useState(null);
-
-//   useEffect(() => {
-//     fetchMeditation();
-//   }, [id]);
-
-//   const fetchMeditation = async () => {
-//     try {
-//       const res = await fetch(`${API_URL}/${id}`);
-//       const data = await res.json();
-//       if (data.success) {
-//         setMeditation(data.data);
-//       } else {
-//         toast.error("Meditation not found");
-//       }
-//     } catch (err) {
-//       console.error(err);
-//       toast.error("Error fetching meditation");
-//     }
-//   };
-
-//   if (!meditation) return <p>Loading...</p>;
-
-//   return (
-//     <div className="p-6 bg-white rounded-xl shadow max-w-3xl mx-auto mt-8">
-//       <button
-//         onClick={() => navigate(-1)}
-//         className="mb-4 text-blue-600 hover:underline"
-//       >
-//         ← Back
-//       </button>
-
-//       <h2 className="text-3xl font-bold mb-4">{meditation.title}</h2>
-//       <p className="mb-4">{meditation.description}</p>
-//       {meditation.image && (
-//         <img
-//           src={`http://localhost:5050/uploads/${meditation.image}`}
-//           alt={meditation.title}
-//           className="max-w-full rounded"
-//         />
-//       )}
-//     </div>
-//   );
-// };
-
-// export default MeditationDetails;
-
-
 
 
 import { useParams, useNavigate } from "react-router-dom";
@@ -64,23 +7,35 @@ const MeditationDetails = () => {
   const navigate = useNavigate();
 
   return (
-    <div>
+    <div className="p-4">
       <h2 className="text-2xl font-semibold mb-4">
-        {type === "video" ? "Video Meditation" : "Audio Meditation"}
+        {type === "video" ? "Tara Brach Guided Meditation" : "Tara Brach Guided Audio"}
       </h2>
 
       {type === "video" ? (
-        <video controls className="w-full max-w-xl">
-          <source src="/sample-video.mp4" type="video/mp4" />
-        </video>
+        <div className="w-full max-w-xl aspect-video mx-auto">
+          <iframe
+            width="100%"
+            height="100%"
+            src="https://www.youtube.com/embed/i4SKC1iuZ90"
+            title="Guided Meditation Relaxing With Life - Tara Brach"
+            frameBorder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+          ></iframe>
+        </div>
       ) : (
-        <audio controls className="w-full">
-          <source src="/sample-audio.mp3" type="audio/mp3" />
+        <audio controls className="w-full my-4">
+          <source
+            src="https://traffic.libsyn.com/secure/tarabrach/2015-12-09-Meditation-Calming-and-Opening-14min-TaraBrach.mp3"
+            type="audio/mpeg"
+          />
+          Your browser does not support the audio element.
         </audio>
       )}
 
       <p className="mt-4 text-gray-600">
-        Sit comfortably and follow the guidance...
+        Sit comfortably and follow the guidance in this meditation session.
       </p>
 
       <button
@@ -94,3 +49,4 @@ const MeditationDetails = () => {
 };
 
 export default MeditationDetails;
+

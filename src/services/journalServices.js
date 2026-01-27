@@ -1,6 +1,6 @@
 
 
-const BASE_URL = "http://localhost:5050/api";
+const BASE_URL = "http://localhost:3000/api";
 
 export const createJournal = async (form, token) => {
   const formData = new FormData();
@@ -23,23 +23,10 @@ export const createJournal = async (form, token) => {
   return data;
 };
 
-// export const fetchAllJournals = async (token) => {
-//   const response = await fetch("http://localhost:5050/api/journals", {
-//     method: "GET",
-//     headers: {
-//       Authorization: `Bearer ${token}`,
-//     },
-//   });
-//   const data = await response.json();
-//   if (!response.ok) {
-//     throw new Error(data.message || "Failed to fetch journals");
-//   }
-//   return data;
-// };
 
 export const fetchAllJournals = async (token) => {
   try {
-    const response = await fetch("http://localhost:5050/api/journals", {
+    const response = await fetch("http://localhost:3000/api/journals", {
       method: "GET",
       headers: {
         Authorization: `Bearer ${token}`,
@@ -61,7 +48,7 @@ export const fetchAllJournals = async (token) => {
 
 // Fetch journal by ID
 export const getJournalById = async (id, token) => {
-  const res = await fetch(`http://localhost:5050/api/journals/${id}`, {
+  const res = await fetch(`http://localhost:3000/api/journals/${id}`, {
     headers: {
       Authorization: `Bearer ${token}`,
     },
@@ -72,7 +59,7 @@ export const getJournalById = async (id, token) => {
 
 // Update journal
 export const updateJournal = async (id, formData, token) => {
-  const res = await fetch(`http://localhost:5050/api/journals/${id}`, {
+  const res = await fetch(`http://localhost:3000/api/journals/${id}`, {
     method: "PUT",
     headers: {
       Authorization: `Bearer ${token}`,
@@ -85,7 +72,7 @@ export const updateJournal = async (id, formData, token) => {
 
 // for delete 
 export const deleteJournal = async (id, token) => {
-  const response = await fetch(`http://localhost:5050/api/journals/${id}`, {
+  const response = await fetch(`http://localhost:3000/api/journals/${id}`, {
     method: "DELETE",
     headers: {
       Authorization: `Bearer ${token}`,

@@ -24,6 +24,10 @@ import Profile from "./components/profile/profile.jsx";
 import Chat from "./components/chat/chat.jsx";
 import SavedMeditation from "./components/meditation/savedMeditation.jsx";
 import DashboardHomee from "./pages/Dashboard/DashboardHome.jsx";
+import journalingWrite from "./components/journaling/JournalWrite.jsx";
+import SaveJournalPage from "./components/journaling/saveJournal.jsx";
+import JournalingWrite from "./components/journaling/JournalWrite.jsx";
+import MeditationAudio from "./components/meditation/audioMeditation.jsx";
 
 function App() {
   return (
@@ -46,9 +50,12 @@ function App() {
           {/* Sidebar navigation pages */}
           <Route path="meditation" element={<Meditation />} />
           <Route path="meditation/video" element={<MeditationDetails/>}/>
+          <Route path="meditation/audio" element={<MeditationAudio/>}/>
           <Route path="meditation/saved" element={<SavedMeditation/>}/>
           <Route path="mood-tracking" element={<MoodTracker />} />
           <Route path="journaling" element={<Journaling />} />
+          <Route path="journaling/write" element={<JournalingWrite/>}/>
+          <Route path="journaling/saveJournal" element={<SaveJournalPage/>}/>
           <Route path="progress" element={<ProgressBar />} />
           <Route path="appointment" element={<DoctorBooking />} />
           <Route path="notice" element={<Notice/>}/>
