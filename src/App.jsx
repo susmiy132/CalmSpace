@@ -61,7 +61,7 @@ function App() {
           <Route path="notice" element={<Notice/>}/>
           <Route path="profile" element={<Profile/>}/>
           <Route path="chat" element={<Chat/>}/>
-          <Route path="dashboardHome" element={<DashboardHomee/>}/>
+          {/* <Route path="dashboardHome" element={<DashboardHomee/>}/> */}
 
         </Route>
 
